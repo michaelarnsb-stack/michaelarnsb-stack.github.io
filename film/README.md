@@ -6,9 +6,10 @@ Short film about human evolution, narrated by Extinction. Rendered in Blender (C
 - `src/shots.py`: 3D shots: `python src/shots.py <shot> <start> <end> <step> <samples> <width>`
 - `src/scenes.py`: ocean, trilobite, asteroid, Triceratops, fire, winter, cave, night Earth (same arguments)
 - `src/hunt.py`, `src/mamsil.py`, `src/wall.py`: silhouettes and textures for the cave wall; run in this order before scene `K`
-- `src/queue.sh`: resumable render of every shot
-- `src/audio.py`: narration and soundtrack
-- `src/finish.py`: grading, subtitles, final assembly
+- `src/queue2.sh`: resumable render of every shot
+- `src/edit.py`: the cut, narration text, timing and subtitles
+- `src/score.py`: narration, sound effects and music (run before `cinema.py`)
+- `src/cinema.py`: grading, title, subtitles, credits, final assembly
 
 Run from a folder that also holds `assets/` and `out/`. Assets are not stored here:
 

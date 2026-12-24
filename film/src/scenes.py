@@ -138,7 +138,7 @@ if shot=='T':    # triceratops in the ash; something small is alive, 230f
     FURS.append(Motes(1500,(-6,-5,0),(6,9,6),.0085,mat('ash',(.32,.30,.29)),(.004,-.001,-.010),.12)); FURS.append(Motes(90,(-6,-4,0),(6,9,5),.0055,em('emb',(1,.26,.04),14),(.008,0,.012),.22))
     eyes(.42,-.42,.17,((0,0),(140,0),(150,1),(182,1),(184,.05),(187,1),(230,1)),.42,0,(1,.75,.45),2.6)
     camera([(0,(-4.6,-5.6,1.5),(.2,2,1.7),8.5),(120,(-.9,-3.9,.62),(.2,1.5,1.0),4.6),(230,(.10,-2.55,.34),(.40,.4,.26),2.2)],30,2.2,.03)
-if shot=='F':    # first fire, 270f
+if shot in('F','F2'):    # first fire, 270f
     world((.006,.010,.022),1); rockground(40,.06,(.045,.032,.022),4,cy=8,fr=.6)
     G=[flame((.0,.05,-.03),.86,1,1.7),flame((-.09,-.03,-.03),.62,2,1.5),flame((.11,-.06,-.03),.52,3,1.5)]
     li=light('POINT',(0,-.10,.42),(0,0,0),0,(1,.42,.13)); li.data.shadow_soft_size=.16
@@ -157,11 +157,11 @@ if shot=='F':    # first fire, 270f
     for i,(x,y,z) in enumerate(((-2.9,5.2,.62),(2.6,5.6,.58),(.7,6.4,.66),(-1.35,7.2,.6),(4.4,7.4,.68),(-5,7.6,.62))): eyes(x,y,z,((0,1),(66+i*9,1),(150+i*14,.8),(168+i*14,0),(270,0)),1.15,5)
     for i,(y,d) in enumerate(((4,.35),(9,.6))): fogcard((0,y,1.1),(24+y,3),(.06,.08,.12),.22,d,i+2,.0008)
     camera([(0,(.35,-2.0,.52),(0,0,.36),2.1),(100,(.2,-2.7,.72),(0,.3,.52),2.9),(270,(-.35,-4.0,1.0),(0,.8,.66),4.6)],34,2.0,.018)
-if shot=='W':    # the cold, 300f
+if shot in('W','W2'):    # the cold, 300f
     sky([(0,(.05,.06,.075)),(.5,(.115,.135,.165)),(1,(.030,.038,.055))]); rockground(80,.55,(.62,.68,.78),12,cy=22,fr=.13)
     H=lambda x,y:.55*noise.fractal(Vector((x*.13,y*.13,12)),1.0,2.1,6)
     o=fossil('mam',5.0,(4.1,6.5,H(4.1,6.5)-.55),(0,0,float(os.environ.get('MAM','2.8')))); light('SUN',(9,18,7),(0,0,0),1.5,(.80,.88,1),.15); light('AREA',(-6,-4,5),(0,1,1),60,(.6,.72,1),5)
-    for x,y,cl,st,sc,sd in((-.9,.2,'77_20',20,.84,1),(-1.9,1.75,'105_32',30,.88,2),(-3.4,.7,'77_30',10,.82,3),(-4.6,.3,'77_33',60,.70,4)):
+    for x,y,cl,st,sc,sd in((-.9,.2,'77_20',20,.84,1),(-1.9,1.75,'105_32',30,.88,2),(-3.4,.7,'77_30',10,.82,3),(-4.6,.3,'77_33',60,.70,4))[:1 if shot=='W2' else 4]:
         place(cl,x,y,H(x+.9,y)-.02,-math.pi/2 if cl=='105_32' else 0,sc,st,0,1500,sd,length=.055)
     for i,(y,d) in enumerate(((-1.5,.22),(3,.45),(8,.65),(16,.8),(30,.9))): fogcard((0,y,1.6+y*.06),(26+y*2,5+y*.25),(.42,.48,.56),.42,d,i+6,-.007+.001*i,scale=1.6)
     sm=em('snow',(.80,.88,1),.75); FURS.append(Motes(2600,(-7,-5,-.5),(7,12,5),.0095,sm,(.085,.006,-.026),.12,.035)); FURS.append(Motes(70,(-3,-5.6,0),(3,-3.2,3),.0052,sm,(.12,0,-.035),.1,.07))
@@ -203,7 +203,7 @@ if shot=='N':    # light spreads out of Africa, 290f
     for f in(0,290): o.rotation_euler=(.12,0,-math.pi/2-math.radians(lon0+180)+(-.18+.62*f/290)); o.keyframe_insert('rotation_euler',frame=f)
     glow('atm',(0,3,0),27.5,(.10,.32,1),1.1,p=3.4)
     camera([(0,(1.2,-15.5,2.4),(1.0,0,1.2),12),(290,(.0,-34,3.4),(0,0,0),30)],38,None,.03)
-if shot=='K':    # torchlight along a painted wall; the paintings wake, 300f
+if shot in('K','K2'):    # torchlight along a painted wall; the paintings wake, 300f
     world((.002,.002,.003),1); import bmesh; bm=bmesh.new(); bmesh.ops.create_grid(bm,x_segments=520,y_segments=140,size=1); uvl=bm.loops.layers.uv.new()
     for fc in bm.faces:
         for l in fc.loops: l[uvl].uv=((l.vert.co.x+1)/2,(l.vert.co.y+1)/2)
@@ -222,4 +222,12 @@ if shot=='K':    # torchlight along a painted wall; the paintings wake, 300f
     for f in range(0,302,2): li.location=(X(f)+.55+.03*math.sin(f*.8),-1.35+.03*math.sin(f*1.1),.20+.04*math.sin(f*.67)); li.keyframe_insert('location',frame=f); li.data.energy=62*ss(0,24,f)*(1+.13*math.sin(f*1.63)+.10*math.sin(f*.71)); li.data.keyframe_insert('energy',frame=f)
     FURS.append(Motes(260,(-8,-2.6,-1.2),(8,-.4,1.4),.0022,mat('dust',(.8,.7,.6)),(.0006,0,.0004),.05))
     camera([(f,(X(f),-3.25+.55*ss(200,300,f),.02),(X(f)+.45,0,-.04),2.6) for f in range(0,301,10)],30,2.8,.03)
+if shot=='F2': camera([(130,(.42,-1.75,1.02),(-.26,1.5,1.12),3.2),(270,(.28,-1.45,1.04),(-.26,1.5,1.13),2.95)],78,2.0,.012)
+if shot=='W2': camera([(0,(-3.4,-9.5,2.3),(.2,2,1.15),9.8),(220,(-2.7,-11.6,3.0),(.6,2,1.35),12)],34,3.2,.05)
+if shot=='K2':
+    mp=N('ShaderNodeMapping'); q=4.6; mp.inputs['Scale'].default_value=(q,q,1); mp.inputs['Location'].default_value=(.865-q*.80,.47-q*.535,0); L(tc.outputs['UV'],mp.inputs[0]); L(mp.outputs[0],im.inputs[0])
+    e,A=place('14_10',4.55,PY:=-.62,-1.02,float(os.environ.get('PR','3.14')),.84,60,0,2600,3); s.frame_set(100); print('HAND',[[round(v,2) for v in A.matrix_world@A.pose.bones[k].head] for k in('hand_l','hand_r','Head')])
+    li.animation_data_clear(); li.data.animation_data_clear()
+    for f in range(0,222,2): li.location=(5.35+.03*math.sin(f*.8),-1.0+.03*math.sin(f*1.1),-.30+.04*math.sin(f*.67)); li.keyframe_insert('location',frame=f); li.data.energy=60*(1+.13*math.sin(f*1.63)+.10*math.sin(f*.71)); li.data.keyframe_insert('energy',frame=f)
+    camera([(0,(3.0,-2.7,.05),(4.95,-.25,-.02),3.1),(220,(3.45,-2.35,.12),(5.05,-.2,.05),2.8)],36,2.2,.015)
 go(shot+('_t' if step>1 else ''),a,b,step)
