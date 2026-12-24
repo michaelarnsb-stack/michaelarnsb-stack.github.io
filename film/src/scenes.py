@@ -142,7 +142,7 @@ if shot in('F','F2'):    # first fire, 270f
     li=light('POINT',(0,-.10,.42),(0,0,0),0,(1,.42,.13)); li.data.shadow_soft_size=.16
     def lv(f): return ss(34,44,f)*.10+ss(60,130,f)*.90
     for f in range(0,272,2):
-        l=lv(f); li.data.energy=70*l*(1+.16*math.sin(f*1.7)+.12*math.sin(f*.73+1)); li.data.keyframe_insert('energy',frame=f); li.location=(.035*math.sin(f*.9),-.10+.02*math.sin(f*1.3),.42+.03*math.sin(f*.6)); li.keyframe_insert('location',frame=f)
+        l=lv(f); li.data.energy=(190 if shot=='F2' else 70)*l*(1+.16*math.sin(f*1.7)+.12*math.sin(f*.73+1)); li.data.keyframe_insert('energy',frame=f); li.location=(.035*math.sin(f*.9),-.10+.02*math.sin(f*1.3),.42+.03*math.sin(f*.6)); li.keyframe_insert('location',frame=f)
         for g in G:
             h=max(l,.0001)**.6
             if f==0: g['s']=list(g.scale); g['z']=g.location.z+.03
@@ -151,7 +151,7 @@ if shot in('F','F2'):    # first fire, 270f
     for i in range(7): an=i*.9; bpy.ops.mesh.primitive_cylinder_add(radius=.028,depth=.62,location=(.13*math.cos(an),.13*math.sin(an),.09),rotation=(1.15,0,an+1.57),vertices=9); bpy.context.object.data.materials.append(wd)
     place('82_05',-1.0,.62,.0,-1.2,.8,60,10,1900,1); place('13_04',1.02,.75,-.12,.9,.78,120,10,1900,2); place('79_68',-.25,1.5,.0,-.2,.82,60,10,1700,3)
     bpy.ops.mesh.primitive_ico_sphere_add(radius=.26,subdivisions=3,location=(1.1,.86,.08)); bpy.context.object.data.materials.append(wd)
-    e_=Motes(70,(-.35,-.3,.2),(.35,.3,2.6),.0035,em('sp',(1,.36,.07),20),(.0015,0,.030),.09); FURS.append(e_)
+    e_=Motes(70,(-.35,-.3,.2),(.35,.3,2.6),.0011 if shot=='F2' else .0035,em('sp',(1,.13,.008) if shot=='F2' else (1,.36,.07),9 if shot=='F2' else 20),(.0015,0,.030),.09); FURS.append(e_)
     for i,(x,y,z) in enumerate(((-2.9,5.2,.62),(2.6,5.6,.58),(.7,6.4,.66),(-1.35,7.2,.6),(4.4,7.4,.68),(-5,7.6,.62))): eyes(x,y,z,((0,1),(66+i*9,1),(150+i*14,.8),(168+i*14,0),(270,0)),1.15,5)
     for i,(y,d) in enumerate(((4,.35),(9,.6))): fogcard((0,y,1.1),(24+y,3),(.06,.08,.12),.22,d,i+2,.0008)
     camera([(0,(.35,-2.0,.52),(0,0,.36),2.1),(100,(.2,-2.7,.72),(0,.3,.52),2.9),(270,(-.35,-4.0,1.0),(0,.8,.66),4.6)],34,2.0,.018)

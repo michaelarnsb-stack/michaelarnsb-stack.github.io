@@ -10,6 +10,7 @@ Short film about human evolution, narrated by Extinction. Rendered in Blender (C
 - `src/edit.py`: the cut, narration text, timing and subtitles
 - `src/score.py`: narration, sound effects and music (run before `cinema.py`)
 - `src/cinema.py`: grading, title, subtitles, credits, final assembly
+- `src/still.py`, `src/check_vo.py`: graded contact sheets; narration check by transcription
 
 Run from a folder that also holds `assets/` and `out/`. Assets are not stored here:
 
