@@ -125,9 +125,7 @@ if shot=='SP':   # asteroid, 190f
     P0,P1,P2=Vector((-2.1,-3.0,1.1)),Vector((.4,7,.5)),Vector((5,49.6,-7.5))
     for f in range(0,191,2):
         t=min(f/150,1); u=t**1.5; p=P0.lerp(P1,min(u*2.6,1)) if 0 else (1-u)**2*P0+2*u*(1-u)*P1+u*u*P2; A.location=p; A.rotation_euler=(f*.010,f*.016,f*.006); A.scale=(1,)*3 if f<150 else (0,)*3; A.keyframe_insert('location',frame=f); A.keyframe_insert('rotation_euler',frame=f); A.keyframe_insert('scale',frame=f)
-    for nm,D,c,ks in(('fl',1,(1,.72,.38),((0,0),(147,0),(150,5),(162,24),(190,60))),('fl2',1,(1,.42,.12),((0,0),(149,0),(156,14),(190,46)))):
-        g=glow(nm,(5,48.4,-7.3),D,c,8,p=2.2)
-        for f,k in ks: g.scale=(max(k,1e-4),)*2+(1,); g.keyframe_insert('scale',frame=f)
+    A.visible_shadow=False   # its shadow read as a bite out of the Earth; the blast itself is composited in cinema.py
     camera([(0,(0,-9,.4),(-.4,8,.1),7),(150,(.2,-7.6,.3),(3.2,30,-3.6),30),(190,(.2,-7.4,.3),(3.4,30,-3.8),40)],34,None,.05)
 if shot=='T':    # triceratops in the ash; something small is alive, 230f
     sky([(0,(.012,.006,.004)),(.48,(.16,.052,.020)),(.62,(.085,.030,.016)),(1,(.010,.006,.006))]); rockground(60,.32,(.055,.050,.047),9,cy=14,fr=.3)

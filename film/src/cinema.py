@@ -43,7 +43,24 @@ CR=text([("EASY PREY",44,16,False),(" ",18,0,True),("Written, directed, animated
 def grade(im):
     im=im.resize((W,H),Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.6,55,2)); a=np.asarray(im,'f4')/255
     lo=np.asarray(im.resize((W//8,H//8)).filter(ImageFilter.GaussianBlur(9)).resize((W,H),Image.BICUBIC),'f4')/255; return 1-(1-a)*(1-.20*lo**1.5)
-FADE={'O1':(30,0),'O2':(20,14),'SP':(18,0),'T':(20,26),'A':(24,0),'F':(6,0),'F2':(0,16),'W':(16,0),'H':(0,14),'K':(14,0),'K2':(0,18),'N':(18,40)}
+def blast(a,f):
+    """Impact flash, burning front and shock ring over the globe (frame coordinates measured from the render)."""
+    u=np.clip((f-150)/40,0,1); cx,cy=.503*W,.565*H; d=np.hypot(xx-cx,yy-cy); ex,ey,er=973,669,627
+    e=np.hypot(xx-ex,yy-ey); disc=np.clip((er-e)/3,0,1); R=40+900*u**.62
+    n=NOISE; edge=d+n*(18+70*u); burn=np.clip((R-edge)/(30+110*u),0,1)*disc
+    ring=np.exp(-((edge-R)/(5+16*u))**2)*disc*(1-u)**.5
+    core=np.exp(-(d/(38+330*u**.7))**2); halo=np.exp(-d/(120+520*u))*(.55+.5*u)
+    rim=np.exp(-np.clip(e-er,0,None)/(14+60*u))*(e>er)*np.clip((R-d+80)/160,0,1)
+    a=a*(1-.75*burn[...,None])+burn[...,None]*(np.array([1.,.36,.10])*(.55+.45*(n[...,None]*.5+.5)))*(1-.3*u)
+    a=a+ring[...,None]*np.array([1.,.86,.62])+core[...,None]*np.array([1.5,1.3,1.05])+halo[...,None]*np.array([.62,.34,.16])+rim[...,None]*np.array([1.,.45,.16])
+    w=np.clip((f-178)/11,0,1)**1.5; return a*(1-w)+w*WARM
+WARM=np.array([1.,.93,.82]); _q=np.random.default_rng(5); NOISE=sum(np.asarray(Image.fromarray(_q.normal(0,1,(H//s,W//s)).astype('f4')).resize((W,H),Image.BICUBIC))*g for s,g in((160,.55),(64,.35),(24,.22),(10,.12)))
+def look(a,s):
+    if s in('W','W2'): a=np.clip((a-.10)/.80,0,1); a=a*a*(3-2*a)*.55+a*.45; a=a*np.array([.93,.99,1.06])
+    if s=='H': a=np.clip((a-.05)/.86,0,1)
+    if s=='N': a=1-np.exp(-a*2.1)
+    return a
+FADE={'O1':(30,0),'O2':(20,14),'SP':(18,0),'T':(0,26),'A':(24,0),'F':(6,0),'F2':(0,16),'W':(16,0),'H':(0,14),'K':(14,0),'K2':(0,18),'N':(18,40)}
 out='out/preview.mp4' if PRE else 'out/film.mp4'
 p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-i','out/film.wav','-vf',"pad=1920:1080:0:138:black,ass=out/film.ass",'-c:v','libx264','-crf','28' if PRE else '18','-preset','veryfast' if PRE else 'medium','-pix_fmt','yuv420p','-c:a','aac','-b:a','256k','-shortest','-movflags','+faststart',out],stdin=subprocess.PIPE)
 F=0; miss=0; last=None
@@ -61,6 +78,9 @@ for c in CUT:
             fn=f'out/{c[0]}/{c[1]+i:04d}.png'
             try: a=grade(Image.open(fn).convert('RGB'))
             except FileNotFoundError: miss+=1; a=np.full((H,W,3),.12,'f4')
+            a=look(a,c[0]); f=c[1]+i
+            if c[0]=='SP' and f>=150: a=blast(a,f)
+            if c[0]=='T' and i<30: w=(1-i/30)**2; a=a*(1-w)+w*WARM
             fi,fo=FADE.get(c[0],(0,0)); a=a*(min(1,(i+1)/fi) if fi else 1)*(min(1,(n-1-i)/fo) if fo else 1)
         g=np.asarray(Image.fromarray(r.normal(0,1,(H//2,W//2)).astype('f4')).resize((W,H),Image.BICUBIC)); a=a*vig[...,None]+g[...,None]*(.004 if black else .015); last=(np.clip(a,0,1)*255).astype('u1').tobytes(); p.stdin.write(last); F+=1
 p.stdin.close(); p.wait(); print('frames',F,'missing',miss,out,'exit',p.returncode)
