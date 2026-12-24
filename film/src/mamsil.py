@@ -1,0 +1,5 @@
+import sys; sys.argv+=['X','0','1','2','4','1024']; src=open('src/scenes.py').read(); exec(src[:src.index("if shot=='O1'")])
+s.render.resolution_x=1024; s.render.resolution_y=768; s.cycles.use_denoising=False; s.view_settings.view_transform='Standard'; s.view_settings.look='None'; world((0,0,0),0)
+o=fossil('mam',1,(0,0,0),(0,0,0)); o.data.transform(Matrix.Rotation(math.pi/2,4,'Z')@Matrix.Rotation(-math.pi/2,4,'X')); o.data.materials.clear(); o.data.materials.append(em('w',(1,1,1),1))
+c=bpy.data.cameras.new('c'); C=bpy.data.objects.new('c',c); bpy.context.collection.objects.link(C); s.camera=C; c.type='ORTHO'; c.ortho_scale=1.25; C.rotation_euler=(math.pi/2,0,0); bpy.context.view_layer.update()
+bb=[Vector(x) for x in o.bound_box]; m=sum(bb,Vector())/8; C.location=(m.x,-5,m.z); s.render.filepath='assets/cave/mam.png'; bpy.ops.render.render(write_still=True)

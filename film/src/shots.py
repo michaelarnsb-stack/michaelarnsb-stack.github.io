@@ -3,7 +3,7 @@ shot,a,b,step,samples,w=sys.argv[-6],*map(int,sys.argv[-5:])
 s=reset(w,int(w*536/1280)//2*2,samples)
 skin=mat('skin',(.035,.022,.016),.55); hair=hairmat('fur',(.10,.055,.03)); gh=mat('grass',(.10,.085,.045),.7); soil=mat('soil',(.006,.005,.004),1); soil.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value=0; bark=mat('bark',(.012,.010,.009),.9)
 if shot=='A':
-    gh=mat('grassA',(.30,.24,.13),.7)
+    gh=mat('grassA',(.42,.34,.19),.7); soil=mat('soilA',(.028,.022,.015),1)
     world((.012,.022,.045),1.0)
     moon((3,75,11.5),19,st=3.2,halo=.32)
     light('SUN',(3,75,14),(0,0,0),4.5,(1,.80,.60),.01); light('SUN',(-20,-30,30),(0,0,0),.12,(.4,.55,1),.2)
